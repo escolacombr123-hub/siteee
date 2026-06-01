@@ -1,0 +1,388 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paróquia Sagrada Família — Lucélia/SP</title>
+  <meta name="description" content="Site oficial da Paróquia Sagrada Família de Lucélia/SP. Horários de missa, secretaria, pastorais, notícias e galeria de fotos." />
+  <meta name="author" content="Paróquia Sagrada Família" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Paróquia Sagrada Família — Lucélia/SP" />
+  <meta property="og:description" content="Acolhendo a família de Deus desde 1945. Conheça nossos horários, pastorais e nossa história." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero.jpg" />
+
+  <link rel="icon" type="image/png" href="assets/Minimalist Book Library Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Fontes do navbar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" >
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="css/scroll-effects.css">
+
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="sjt" id="sjt-header">
+    <!-- Topbar -->
+   
+
+    <!-- Main nav -->
+    <nav class="sjt-nav" aria-label="Navegação principal">
+      <div class="sjt-nav__inner">
+
+        <a href="index.html" class="sjt-logo" aria-label="Início">
+          <span class="sjt-logo__mark" aria-hidden="true">
+            <img src="assets/brasao.png" alt="Brasão" class="logo-img" />
+          </span>
+          <span class="sjt-logo__text">
+            <small>PARÓQUIA SAGRADA FAMÍLIA</small>
+            <strong>Lucélia/SP</strong>
+          </span>
+        </a>
+
+        <ul class="sjt-menu" role="menubar">
+          <li class="sjt-item is-active"><a href="index.html" class="sjt-link">Home</a></li>
+
+          <li class="sjt-item has-sub">
+            <a href="#" class="sjt-link" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-1">Paróquia
+              <svg class="sjt-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <div class="sjt-dropdown" id="dropdown-1" role="menu">
+              <a href="historia.html">História</a>
+              <a href="padres.html">Padres</a>
+              <a href="horarios.html">Horários de Missa</a>
+             
+            </div>
+          </li>
+
+          <li class="sjt-item has-sub">
+            <a href="#" class="sjt-link" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-2">Pastorais
+              <svg class="sjt-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <div class="sjt-dropdown" id="dropdown-2" role="menu">
+              <a href="pastorais.html">Nossas Pastorais</a>
+              <a href="movimentos.html">Grupos e Movimentos</a>
+              
+              <a href="comunidades.html">Comunidades</a>
+            </div>
+          </li>
+          
+          <li class="sjt-item"><a href="noticias.html" class="sjt-link">Notícias</a></li>
+          
+          <li class="sjt-item"><a href="contato.html" class="sjt-link">Contato</a></li>
+          <li class="sjt-item"><a href="dizimo.html" class="sjt-link">Dízimo</a></li>
+          
+        </ul>
+
+        <button class="sjt-burger" id="sjt-burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="sjt-overlay" id="sjt-overlay" aria-hidden="true"></div>
+  <aside class="sjt-drawer" id="sjt-drawer" aria-hidden="true">
+    <div class="sjt-drawer__head">
+      <strong>Menu</strong>
+      <button class="sjt-drawer__close" id="sjt-close" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="sjt-drawer__nav" id="sjt-drawer-nav">
+      <!-- preenchido via JS para manter um único source-of-truth -->
+    </nav>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio" style="background-image: url('assets/certoo.png');">
+    <div class="hero__overlay"></div>
+    
+    <!-- Content -->
+    <div class="hero__content">
+      <div class="hero-content">
+        <div class="hero-badge">
+        
+          <span class="hero-badge__text">Diocese de Marília • Desde 1945</span>
+        </div>
+        
+        <h1 class="hero-title">
+          <span class="hero-title__line">Bem-vindo à</span>
+          <span class="hero-title__highlight">Casa do Senhor</span>
+        </h1>
+        
+        <div class="hero-divider"></div>
+        
+        <p class="hero-description">
+          Uma comunidade de fé comprometida com o Evangelho.<br>
+          Celebrando juntos há mais de 80 anos em Lucélia.
+        </p>
+        
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- HORÁRIOS DE MISSA -->
+  <section class="section section-light" id="horarios">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-scroll-effect="fade" style="--stagger-delay: 0s">Celebrações</span>
+        <h2 data-scroll-effect="slide-up" style="--stagger-delay: 0.1s">Horários de Missa</h2>
+      </div>
+
+      <div class="schedule-grid scroll-stagger">
+        <div class="schedule-card scroll-effect" data-scroll-effect="slide-up">
+          <h4>Terça a Sexta-feira</h4>
+          <p>19h30 nas Capelas.</p>
+        </div>
+        <div class="schedule-card scroll-effect" data-scroll-effect="slide-up">
+          <h4>Sábado</h4>
+          <p>19h00 na Matriz Sagrada Família</p>
+        </div>
+        <div class="schedule-card scroll-effect" data-scroll-effect="slide-up">
+          <h4>Domingo</h4>
+          <p>7h30 na Capela São José<br>9h00 e 19h00 na Matriz Sagrada Família</p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="horarios.html" class="btn btn-ghost-blue">VEJA TODOS OS HORÁRIOS</a>
+        </div>
+      </div>
+
+      <div class="callout" data-scroll-effect="bounce">
+        <strong>Atenção:</strong> em datas especiais (festas, novenas e Semana Santa) os horários podem sofrer alterações. Acompanhe pelo nosso instagram.
+        <br><br>
+        <a href="https://www.instagram.com/paroquia.lucelia/" target="_blank" class="btn-callout">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+          <span>Acompanhe no Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="noticias">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-scroll-effect="fade">Destaques</span>
+        <h2 data-scroll-effect="slide-up">Alguns Destaques da Paróquia</h2>
+        <p data-scroll-effect="slide-up">Conheça os principais eventos, programações e iniciativas que fazem parte da vida espiritual de nossa comunidade.</p>
+      </div>
+
+      <div class="cards-3 scroll-stagger" id="destaquesContainer">
+        <article class="news scroll-effect" data-scroll-effect="slide-up">
+          <div class="news-img" style="background-image:url('assets/g1.jpg');"></div>
+          <div class="news-body">
+            <span class="news-tag">Liturgia</span>
+            <h3>Celebrações da Semana Santa 2026</h3>
+            <p>Confira a programação completa da Semana Santa em nossa paróquia, com horários especiais de todas as celebrações, incluindo Domingo de Ramos, Triduum Sacro e Páscoa.</p>
+            <a href="#contato" class="news-link">Saiba mais →</a>
+          </div>
+        </article>
+
+        <article class="news scroll-effect" data-scroll-effect="slide-up">
+          <div class="news-img" style="background-image:url('assets/g4.jpg');"></div>
+          <div class="news-body">
+            <span class="news-tag">Formação</span>
+            <h3>Inscrições Abertas para Catequese 2026</h3>
+            <p>As inscrições para a catequese estão abertas! Vagas para crianças, adolescentes e adultos. Procure a secretaria paroquial ou ligue para mais informações.</p>
+            <a href="#contato" class="news-link">Saiba mais →</a>
+          </div>
+        </article>
+
+        <article class="news scroll-effect" data-scroll-effect="slide-up">
+          <div class="news-img" style="background-image:url('assets/g2.jpg');"></div>
+          <div class="news-body">
+            <span class="news-tag">Espiritualidade</span>
+            <h3>Adoração ao Santíssimo Sacramento</h3>
+            <p>Toda primeira sexta-feira do mês realizamos momento especial de adoração ao Santíssimo Sacramento após a missa das 19h30. Uma oportunidade de encontro profundo com Cristo.</p>
+            <a href="#contato" class="news-link">Saiba mais →</a>
+          </div>
+          
+        </article>
+
+        <div class="hero-actions">
+          <a href="horarios.html" class="btn btn-ghost-blue">VEJA TODOS OS DESTAQUES</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!-- NOSSO PADROEIRO -->
+  <section class="section padroeiro-hero-section" id="padroeiro">
+    <div class="padroeiro-bg" style="background-image: url('assets/familia.png');"></div>
+    <div class="padroeiro-overlay"></div>
+    <div class="container">
+      <div class="padroeiro-hero-content">
+        <span class="eyebrow">Nosso Padroeiro</span>
+        <h2>Sagrada Família</h2>
+        <p>A devoção à Sagrada Família inspira os cristãos a seguirem o exemplo de amor, união e fé vivido por Jesus, Maria e José. Em nossa comunidade, essa devoção ganhou força com a criação da Paróquia Sagrada Família, que se tornou um lugar de acolhimento, oração e encontro com Deus. O que começou como uma simples comunidade de fé cresceu e hoje reúne inúmeros fiéis, mantendo viva a missão de fortalecer as famílias à luz do evangelho e dos ensinamentos da Sagrada Família de Nazaré.</p>
+
+        <div class="hero-actions">
+          <a href="historia.html" class="btn btn-ghost">VER HISTÓRIA COMPLETA</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-light padroeiro-founder-section">
+    <div class="container">
+      <div class="padroeiro-founder-wrapper">
+        <div class="padroeiro-founder-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Pope_Francis_Korea_Haemi_Castle_19_%284x5_cropped%29.jpg" alt="Padre Leão João Dehon" class="padroeiro-founder-image" />
+          <div class="padroeiro-founder-info">
+            <strong>Padre Leão João Dehon, SCJ</strong>
+            <p>Fundador da Congregação dos Padres do Sagrado Coração de Jesus, cuja missão inspira nossa paróquia a viver a fé com serviço e fraternidade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col footer-col--brand">
+          <div class="footer-brand">
+            <div class="footer-brand__mark">
+              <img src="assets/brasao.png" alt="Brasão" />
+            </div>
+            <div class="footer-brand__text">
+              <strong>Paróquia Sagrada Família</strong>
+              <span>Lucélia/SP</span>
+              <span class="footer-brand__sub">Diocese de Marília</span>
+            </div>
+          </div>
+          <p class="footer-brand__desc">Uma comunidade de fé comprometida com o Evangelho, celebrando juntos há mais de 80 anos.</p>
+        </div>
+
+        <!-- Links Column 1 -->
+        <div class="footer-col">
+          <h4 class="footer-col__title">Paróquia</h4>
+          <ul class="footer-menu">
+            <li><a href="historia.html">História</a></li>
+            <li><a href="padres.html">Padres</a></li>
+            <li><a href="horarios.html">Horários de Missa</a></li>
+            <li><a href="#padroeiro">Nosso Padroeiro</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Column 2 -->
+        <div class="footer-col">
+          <h4 class="footer-col__title">Comunidade</h4>
+          <ul class="footer-menu">
+            <li><a href="pastorais.html">Nossas Pastorais</a></li>
+            <li><a href="movimentos.html">Grupos e Movimentos</a></li>
+            <li><a href="comunidades.html">Comunidades</a></li>
+            <li><a href="noticias.html">Notícias</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="footer-col">
+          <h4 class="footer-col__title">Contato</h4>
+          <div class="footer-contact">
+            <div class="footer-contact__item">
+              <svg class="footer-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+551835511635">(18) 3551-1635</a>
+            </div>
+            <div class="footer-contact__item">
+              <svg class="footer-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Praça Pe. Francisco Mahr, 457<br/>Lucélia/SP — 17780-000</span>
+            </div>
+            <div class="footer-contact__item">
+              <svg class="footer-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"/><path d="m3 6 9 6 9-6"/></svg>
+              <a href="mailto:sagradafamilialucelia@outlook.com">sagradafamilialucelia@outlook.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social & Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social__link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social__link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5h1.7V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4v2H8v3h2.4v7h3.1z"/></svg>
+          </a>
+          <a href="https://wa.me/5518997997242" target="_blank" rel="noopener" aria-label="WhatsApp" class="footer-social__link">
+  <svg xmlns="http://www.w3.org/2000/svg" 
+       viewBox="0 0 32 32" 
+       fill="currentColor">
+       
+    <path d="M16.01 3C8.83 3 3 8.74 3 15.82c0 2.5.73 4.84 1.98 6.82L3 29l6.58-1.92a13.1 13.1 0 0 0 6.43 1.67C23.2 28.75 29 23 29 15.92 29 8.74 23.2 3 16.01 3zm0 23.5c-2 0-3.94-.54-5.62-1.56l-.4-.24-3.9 1.14 1.17-3.78-.26-.39a10.4 10.4 0 0 1-1.6-5.55c0-5.83 4.8-10.58 10.7-10.58 2.86 0 5.54 1.1 7.56 3.1a10.45 10.45 0 0 1 3.14 7.48c0 5.84-4.8 10.58-10.79 10.58zm5.87-7.9c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.52-.16-.74.16-.22.31-.85 1.02-1.05 1.22-.19.21-.38.23-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.84-1.6-1.88-1.79-2.2-.19-.31-.02-.48.14-.63.15-.15.32-.39.48-.58.16-.18.22-.31.33-.52.11-.2.05-.39-.03-.55-.08-.15-.74-1.77-1.01-2.43-.27-.64-.54-.55-.74-.56h-.63c-.2 0-.52.08-.8.39-.27.31-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.16.2 2.13 3.3 5.26 4.5.74.3 1.32.47 1.77.6.74.23 1.42.2 1.95.12.6-.09 1.9-.78 2.17-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.63-.38z"/>
+       
+  </svg>
+</a>
+        </div>
+        <div class="footer-copyright">
+          <p>© <span id="year"></span> Paróquia Sagrada Família de Lucélia. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">×</button>
+    <img id="lightboxImg" alt="" />
+  </div>
+
+  <script src="js/destaques-manager.js"></script>
+  <script src="js/scroll-effects.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Renderizar destaques da home
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const manager = new DestaquesManager();
+        const destaques = manager.getDestacadosHome();
+        const container = document.getElementById('destaquesContainer');
+        
+        if (!container || destaques.length === 0) return;
+
+        const html = destaques.map((destaque, index) => {
+          const link = destaque.link && destaque.link !== '#' ? destaque.link : '#contato';
+          const linkProps = destaque.link && destaque.link !== '#' ? 'target="_blank" rel="noopener"' : '';
+          return `
+            <article class="news" style="animation-delay: ${index * 0.1}s;">
+              <div class="news-img" style="background-image: url('${destaque.imagem}');"></div>
+              <div class="news-body">
+                <span class="news-tag">${destaque.categoria}</span>
+                <h3>${destaque.titulo}</h3>
+                <p>${destaque.descricao}</p>
+                <a href="${link}" class="news-link" ${linkProps}>Saiba mais →</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Encontra a div com hero-actions para inserir os destaques antes dela
+        const heroActions = container.querySelector('.hero-actions');
+        if (heroActions) {
+          container.innerHTML = html + heroActions.outerHTML;
+        }
+      } catch (e) {
+        console.warn('Erro ao carregar destaques da home:', e);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,964 @@
+﻿<!DOCTYPE html>
+
+
+
+<html lang="pt-BR">
+
+
+
+ <head>
+
+
+
+  <meta charset="utf-8"/>
+
+
+
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+
+
+  <title>
+
+
+
+   Padres - Paróquia Sagrada Família Lucélia/SP
+
+
+
+  </title>
+
+
+
+  <meta content="Conheça os padres da Paróquia Sagrada Família de Lucélia/SP. Missão, história e informaçÃµes dos nossos sacerdotes." name="description"/>
+
+
+
+  <link href="assets/brasao.png" rel="icon" type="image/png"/>
+
+
+
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+
+
+
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+
+
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+
+
+
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+
+
+  <link href="style.css" rel="stylesheet"/>
+  <link href="navbar.css" rel="stylesheet"/>
+  <link href="css/scroll-effects.css" rel="stylesheet"/>
+
+
+
+  <style>
+
+
+
+   .padres-intro {       background: var(--cream);       padding: 60px 20px;       margin: 40px 0;     }      .padres-intro .container {       max-width: 800px;     }      .padres-intro h2 {       font-family: var(--font-serif);       font-size: 2rem;       color: var(--green-dark);       margin-bottom: 30px;       text-align: center;     }      .padres-intro p {       font-size: 1.05rem;       line-height: 1.8;       color: var(--ink);       margin-bottom: 15px;       text-align: justify;     }      .padres-section {       padding: 60px 20px;     }      .padres-section h2 {       font-family: var(--font-serif);       font-size: 2.2rem;       color: var(--green-dark);       margin-bottom: 50px;       text-align: center;     }      .padres-grid {       display: grid;       grid-template-columns: repeat(2, 1fr);       gap: 50px;       margin-bottom: 60px;       max-width: 700px;       margin-left: auto;       margin-right: auto;     }      .padre-card {       background: transparent;       border-radius: 0;       overflow: visible;       box-shadow: none;       transition: all 0.3s ease;       text-align: center;       display: flex;       flex-direction: column;       align-items: center;     }      .padre-card:hover .padre-image {       transform: scale(1.05);     }      .padre-image {       width: 200px;       height: 200px;       border-radius: 50%;       background: linear-gradient(135deg, var(--green-light), var(--blue));       display: flex;       align-items: center;       justify-content: center;       color: white;       font-size: 4rem;       overflow: hidden;       margin-bottom: 25px;       transition: all 0.3s ease;       flex-shrink: 0;     }      .padre-image img {       width: 100%;       height: 100%;       object-fit: cover;     }      .padre-info {       padding: 0;     }      .padre-info h3 {       font-family: var(--font-serif);       font-size: 1.1rem;       color: var(--green-dark);       margin-bottom: 8px;       text-transform: uppercase;       font-weight: 700;       letter-spacing: 0.5px;       line-height: 1.3;     }      .padre-cargo {       background: transparent;       color: var(--muted);       padding: 0;       border-radius: 0;       display: block;       font-weight: 600;       font-size: 0.75rem;       margin-bottom: 8px;       letter-spacing: 0.8px;       text-transform: uppercase;     }      .padre-naturalidade {       color: var(--muted);       font-size: 0.8rem;       margin-bottom: 0;       text-transform: uppercase;       letter-spacing: 0.3px;       font-weight: 500;     }      .padre-bio {       display: none;     }      .quote-section {       position: relative;       background-size: cover;       background-position: center;       background-attachment: fixed;       margin: 60px 0;       min-height: 400px;       display: flex;       align-items: center;       justify-content: center;     }      .quote-overlay {       position: absolute;       inset: 0;       background: rgba(60, 40, 20, 0.7);       z-index: 1;     }      .quote-section .container {       position: relative;       z-index: 2;     }      .quote {       position: relative;       z-index: 2;       color: white;       padding: 80px 40px;       text-align: center;       border-radius: 0;       font-style: normal;       font-size: 1.8rem;       line-height: 2;       font-family: var(--font-serif);       font-weight: 600;       letter-spacing: 0.5px;       text-transform: uppercase;       margin: 0;     }      .quote-author {       margin-top: 30px;       font-weight: 700;       font-size: 1.1rem;       letter-spacing: 1px;       text-transform: uppercase;       font-family: var(--font-serif);       color: white;     }      @media (max-width: 768px) {       .padres-intro h2,       .padres-section h2 {         font-size: 1.6rem;       }        .padres-grid {         grid-template-columns: 1fr;         gap: 30px;       }        .padre-card {         margin: 0 auto;         max-width: 100%;       }        .padres-grid {         grid-template-columns: repeat(2, 1fr);         gap: 30px;       }     }      @media (max-width: 560px) {       .padres-intro {         padding: 40px 20px;         margin: 20px 0;       }        .padres-intro h2,       .padres-section h2 {         font-size: 1.3rem;         margin-bottom: 20px;       }        .padres-intro p {         font-size: 0.95rem;       }        .padres-section {         padding: 40px 20px;       }        .padres-grid {         grid-template-columns: 1fr;         gap: 25px;       }        .padre-card {         margin: 0;       }        .padre-image {         width: 150px;         height: 150px;         margin-bottom: 15px;       }        .padre-info {         padding: 0;       }        .padre-info h3 {         font-size: 0.95rem;         margin-bottom: 6px;       }        .padre-cargo {         font-size: 0.7rem;       }        .quote {         padding: 60px 20px;         font-size: 1.2rem;         line-height: 1.6;         margin: 40px 0;       }        .quote-author {         margin-top: 20px;         font-size: 0.9rem;         color: white;       }     }
+
+
+
+  </style>
+
+
+
+ </head>
+
+
+
+ <body>
+
+
+
+  <!-- HEADER / NAV -->
+  <header class="sjt" id="sjt-header">
+    <!-- Topbar -->
+   
+
+    <!-- Main nav -->
+    <nav class="sjt-nav" aria-label="Navegação principal">
+      <div class="sjt-nav__inner">
+
+        <a href="index.html" class="sjt-logo" aria-label="Início">
+          <span class="sjt-logo__mark" aria-hidden="true">
+            <img src="assets/brasao.png" alt="Brasão" class="logo-img" />
+          </span>
+          <span class="sjt-logo__text">
+            <small>PARÓQUIA SAGRADA FAMÍLIA</small>
+            <strong>Lucélia/SP</strong>
+          </span>
+        </a>
+
+        <ul class="sjt-menu" role="menubar">
+          <li class="sjt-item is-active"><a href="index.html" class="sjt-link">Home</a></li>
+
+          <li class="sjt-item has-sub">
+            <a href="#" class="sjt-link" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-1">Paróquia
+              <svg class="sjt-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <div class="sjt-dropdown" id="dropdown-1" role="menu">
+              <a href="historia.html">História</a>
+              <a href="padres.html">Padres</a>
+              <a href="horarios.html">Horários de Missa</a>
+             
+            </div>
+          </li>
+
+          <li class="sjt-item has-sub">
+            <a href="#" class="sjt-link" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-2">Pastorais
+              <svg class="sjt-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <div class="sjt-dropdown" id="dropdown-2" role="menu">
+              <a href="pastorais.html">Nossas Pastorais</a>
+              <a href="movimentos.html">Grupos e Movimentos</a>
+              
+              <a href="comunidades.html">Comunidades</a>
+            </div>
+          </li>
+          
+          <li class="sjt-item"><a href="noticias.html" class="sjt-link">Notícias</a></li>
+          
+          <li class="sjt-item"><a href="contato.html" class="sjt-link">Contato</a></li>
+          <li class="sjt-item"><a href="dizimo.html" class="sjt-link">Dízimo</a></li>
+          
+        </ul>
+
+        <button class="sjt-burger" id="sjt-burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="sjt-overlay" id="sjt-overlay" aria-hidden="true"></div>
+  <aside class="sjt-drawer" id="sjt-drawer" aria-hidden="true">
+    <div class="sjt-drawer__head">
+      <strong>Menu</strong>
+      <button class="sjt-drawer__close" id="sjt-close" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="sjt-drawer__nav" id="sjt-drawer-nav">
+      <!-- preenchido via JS para manter um único source-of-truth -->
+    </nav>
+  </aside>
+
+
+
+  <!-- PAGE HERO -->
+
+
+
+  <section class="page-hero" style="background-image: url('assets/hero.jpg');">
+
+
+
+   <div class="page-hero__overlay">
+
+
+
+   </div>
+
+
+
+   <div class="container">
+
+
+
+    <div class="page-hero__content">
+
+
+
+     <span class="eyebrow eyebrow-light">
+
+
+
+      Liderança Espiritual
+
+
+
+     </span>
+
+
+
+     <h1>
+
+
+
+      Padres da Paróquia
+
+
+
+     </h1>
+
+
+
+     <p>
+
+
+
+      Conheça os sacerdotes que guiam nossa comunidade espiritual
+
+
+
+     </p>
+
+
+
+    </div>
+
+
+
+   </div>
+
+
+
+  </section>
+
+
+
+  <!-- ===== INTRODUÇÃƒO ===== -->
+
+
+
+  <section class="padres-intro">
+
+
+
+   <div class="container">
+
+
+
+    <h2>
+
+
+
+     SER PADRE, UMA MISSÃO DE ENTREGA
+
+
+
+    </h2>
+
+
+
+    <p>
+
+
+
+     A vocação sacerdotal é um chamado divino que expressa a disposição em servir ao povo de Deus.          Cada padre encarna o compromisso de levar a mensagem de Cristo, oferecer consolo aos          aflitos e ser instrumento da graça divina em nossas vidas. Em sua particularidade histórica,          o sacerdote apresenta a cada pessoa a misericórdia de Deus e o sustento espiritual que          favorecem sua maturidade cristã.
+
+
+
+    </p>
+
+
+
+    <p>
+
+
+
+     Os padres de nossa paróquia dedicam-se diariamente à celebração dos sacramentos, à pregação          do Evangelho e ao acompanhamento pastoral de nossa comunidade, sempre disponíveis para ouvi-lo          e orientá-lo no caminho da fé.
+
+
+
+    </p>
+
+
+
+   </div>
+
+
+
+  </section>
+
+
+
+  <!-- ===== QUOTE ===== -->
+
+
+
+  <section class="quote-section" style="background-image: url('assets/hero.jpg');">
+
+
+
+   <div class="quote-overlay">
+
+
+
+   </div>
+
+
+
+   <div class="container">
+
+
+
+    <div class="quote">
+
+
+
+     "Portanto ide, fazei discípulos de todas as naçÃµes, batizando-os em nome do Pai,          e do Filho, e do Espírito Santo."
+
+
+
+     <div class="quote-author">
+
+
+
+      "Mateus 28,19"
+
+
+
+     </div>
+
+
+
+    </div>
+
+
+
+   </div>
+
+
+
+  </section>
+
+
+
+  <!-- ===== PADRES SECTION ===== -->
+
+
+
+  <section class="padres-section">
+
+
+
+   <div class="container">
+
+
+
+    <h2>
+
+
+
+     NOSSOS SACERDOTES
+
+
+
+    </h2>
+
+
+
+    <div class="padres-grid" id="padresGridContainer">
+      <!-- Preenchido dinamicamente via JavaScript -->
+    </div>
+
+
+
+
+
+
+
+    </div>
+
+
+
+   </div>
+
+
+
+  </section>
+
+
+
+  <!-- FOOTER -->
+
+
+
+  <footer class="footer">
+
+
+
+   <div class="container">
+
+
+
+    <div class="footer-grid">
+
+
+
+     <!-- Brand Column -->
+
+
+
+     <div class="footer-col footer-col--brand">
+
+
+
+      <div class="footer-brand">
+
+
+
+       <div class="footer-brand__mark">
+
+
+
+        <img alt="Brasão" src="assets/brasao.png"/>
+
+
+
+       </div>
+
+
+
+       <div class="footer-brand__text">
+
+
+
+        <strong>
+
+
+
+         Paróquia Sagrada Família
+
+
+
+        </strong>
+
+
+
+        <span>
+
+
+
+         Lucélia/SP
+
+
+
+        </span>
+
+
+
+        <span class="footer-brand__sub">
+
+
+
+         Diocese de Marília
+
+
+
+        </span>
+
+
+
+       </div>
+
+
+
+      </div>
+
+
+
+      <p class="footer-brand__desc">
+
+
+
+       Uma comunidade de fé comprometida com o Evangelho, celebrando juntos há mais de 80 anos.
+
+
+
+      </p>
+
+
+
+     </div>
+
+
+
+     <!-- Links Column 1 -->
+
+
+
+     <div class="footer-col">
+
+
+
+      <h4 class="footer-col__title">
+
+
+
+       Paróquia
+
+
+
+      </h4>
+
+
+
+      <ul class="footer-menu">
+
+
+
+       <li>
+
+
+
+        <a href="historia.html">
+
+
+
+         História
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+       <li>
+
+
+
+        <a href="padres.html">
+
+
+
+         Padres
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+       <li>
+
+
+
+        <a href="horarios.html">
+
+
+
+         Horários de Missa
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+       <li>
+
+
+
+        <a href="#padroeiro">
+
+
+
+         Nosso Padroeiro
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+      </ul>
+
+
+
+     </div>
+
+
+
+     <!-- Links Column 2 -->
+
+
+
+     <div class="footer-col">
+
+
+
+      <h4 class="footer-col__title">
+
+
+
+       Comunidade
+
+
+
+      </h4>
+
+
+
+      <ul class="footer-menu">
+
+
+
+       <li>
+
+
+
+        <a href="pastorais.html">
+
+
+
+         Nossas Pastorais
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+       <li>
+
+
+
+        <a href="movimentos.html">
+
+
+
+         Grupos e Movimentos
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+       <li>
+
+
+
+        <a href="comunidades.html">
+
+
+
+         Comunidades
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+       <li>
+
+
+
+        <a href="noticias.html">
+
+
+
+         Notícias
+
+
+
+        </a>
+
+
+
+       </li>
+
+
+
+      </ul>
+
+
+
+     </div>
+
+
+
+     <!-- Contact Column -->
+
+
+
+     <div class="footer-col">
+
+
+
+      <h4 class="footer-col__title">
+
+
+
+       Contato
+
+
+
+      </h4>
+
+
+
+      <div class="footer-contact">
+
+
+
+       <div class="footer-contact__item">
+
+
+
+        <svg class="footer-contact__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+
+
+         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+
+
+
+         </path>
+
+
+
+        </svg>
+
+
+
+        <a href="tel:+551835511635">
+
+
+
+         (18) 3551-1635
+
+
+
+        </a>
+
+
+
+       </div>
+
+
+
+       <div class="footer-contact__item">
+
+
+
+        <svg class="footer-contact__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+
+
+         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z">
+
+
+
+         </path>
+
+
+
+         <circle cx="12" cy="10" r="3">
+
+
+
+         </circle>
+
+
+
+        </svg>
+
+
+
+        <span>
+
+
+
+         Praça Pe. Francisco Mahr, 457
+
+
+
+         <br/>
+
+
+
+         Lucélia/SP ” 17780-000
+
+
+
+        </span>
+
+
+
+       </div>
+
+
+
+       <div class="footer-contact__item">
+
+
+
+        <svg class="footer-contact__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+
+
+         <rect height="16" rx="2" ry="2" width="18" x="3" y="4">
+
+
+
+         </rect>
+
+
+
+         <path d="m3 6 9 6 9-6">
+
+
+
+         </path>
+
+
+
+        </svg>
+
+
+
+        <a href="mailto:sagradafamilialucelia@outlook.com">
+
+
+
+         sagradafamilialucelia@outlook.com
+
+
+
+        </a>
+
+
+
+       </div>
+
+
+
+      </div>
+
+
+
+     </div>
+
+
+
+    </div>
+
+
+
+     <!-- Social & Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social__link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social__link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5h1.7V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4v2H8v3h2.4v7h3.1z"/></svg>
+          </a>
+          <a href="https://wa.me/5518997997242" target="_blank" rel="noopener" aria-label="WhatsApp" class="footer-social__link">
+  <svg xmlns="http://www.w3.org/2000/svg" 
+       viewBox="0 0 32 32" 
+       fill="currentColor">
+       
+    <path d="M16.01 3C8.83 3 3 8.74 3 15.82c0 2.5.73 4.84 1.98 6.82L3 29l6.58-1.92a13.1 13.1 0 0 0 6.43 1.67C23.2 28.75 29 23 29 15.92 29 8.74 23.2 3 16.01 3zm0 23.5c-2 0-3.94-.54-5.62-1.56l-.4-.24-3.9 1.14 1.17-3.78-.26-.39a10.4 10.4 0 0 1-1.6-5.55c0-5.83 4.8-10.58 10.7-10.58 2.86 0 5.54 1.1 7.56 3.1a10.45 10.45 0 0 1 3.14 7.48c0 5.84-4.8 10.58-10.79 10.58zm5.87-7.9c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.52-.16-.74.16-.22.31-.85 1.02-1.05 1.22-.19.21-.38.23-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.84-1.6-1.88-1.79-2.2-.19-.31-.02-.48.14-.63.15-.15.32-.39.48-.58.16-.18.22-.31.33-.52.11-.2.05-.39-.03-.55-.08-.15-.74-1.77-1.01-2.43-.27-.64-.54-.55-.74-.56h-.63c-.2 0-.52.08-.8.39-.27.31-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.16.2 2.13 3.3 5.26 4.5.74.3 1.32.47 1.77.6.74.23 1.42.2 1.95.12.6-.09 1.9-.78 2.17-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.63-.38z"/>
+       
+  </svg>
+</a>
+        </div>
+        <div class="footer-copyright">
+          <p>© <span id="year"></span> Paróquia Sagrada Família de Lucélia. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+
+
+  <script src="js/scroll-effects.js"></script>
+  <script src="js/padres-manager.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Renderizar padres dinamicamente
+    function renderizarPadres() {
+      const container = document.getElementById('padresGridContainer');
+      const manager = new PadresManager();
+      const padres = manager.getAll();
+
+      if (padres.length === 0) {
+        container.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Nenhum padre cadastrado</p>';
+        return;
+      }
+
+      container.innerHTML = padres.map(padre => `
+        <div class="padre-card">
+          <div class="padre-image">
+            <img alt="${padre.nome}" src="${padre.imagem}" onerror="this.src='https://via.placeholder.com/200'">
+          </div>
+          <div class="padre-info">
+            <h3>${padre.nome}</h3>
+            <div class="padre-cargo">${padre.cargo}</div>
+            <div class="padre-naturalidade">${padre.naturalidade}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Renderizar ao carregar a página
+    document.addEventListener('DOMContentLoaded', renderizarPadres);
+
+    // Renderizar quando os dados forem atualizados
+    if (typeof padresManager !== 'undefined') {
+      padresManager.onChange(() => {
+        renderizarPadres();
+      });
+    }
+  </script>
+
+ </body>
+
+
+
+</html>
+
+
+
+
+

@@ -1,0 +1,60 @@
+/* =========================================================
+   Scroll Effects - Fade In Animation
+   Simple and lightweight scroll-based animations
+   ========================================================= */
+
+/* Define a animação de fade-in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Classe para elementos que vão receber animação */
+.scroll-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+/* Quando o elemento entra no viewport */
+.scroll-fade-in.in-view {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Variações de timing para efeito em cascata */
+.scroll-fade-in:nth-child(1) { transition-delay: 0s; }
+.scroll-fade-in:nth-child(2) { transition-delay: 0.1s; }
+.scroll-fade-in:nth-child(3) { transition-delay: 0.2s; }
+.scroll-fade-in:nth-child(4) { transition-delay: 0.3s; }
+.scroll-fade-in:nth-child(5) { transition-delay: 0.4s; }
+.scroll-fade-in:nth-child(n+6) { transition-delay: 0.5s; }
+
+/* Responsividade - Reduz delay em telas pequenas para melhor performance */
+@media (max-width: 768px) {
+  .scroll-fade-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  
+  .scroll-fade-in:nth-child(1) { transition-delay: 0s; }
+  .scroll-fade-in:nth-child(2) { transition-delay: 0.05s; }
+  .scroll-fade-in:nth-child(3) { transition-delay: 0.1s; }
+  .scroll-fade-in:nth-child(4) { transition-delay: 0.15s; }
+  .scroll-fade-in:nth-child(n+5) { transition-delay: 0.2s; }
+}
+
+/* Tablets e telas maiores - animação mais suave */
+@media (min-width: 1024px) {
+  .scroll-fade-in {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+}

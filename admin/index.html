@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Avisos | Paróquia Sagrada Família</title>
+  <meta name="description" content="Painel administrativo para gerenciar avisos da Paróquia Sagrada Família" />
+  
+  <link rel="icon" type="image/png" href="../assets/brasao.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-header">
+        <div class="admin-logo">
+          <img src="../assets/brasao.png" alt="Brasão" />
+          <span>Painel Admin</span>
+        </div>
+        <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="#" class="admin-nav-link active" data-section="avisos" onclick="navigateSection(event, 'avisos')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+          </svg>
+          <span>Avisos</span>
+        </a>
+        <a href="#" class="admin-nav-link" data-section="destaques" onclick="navigateSection(event, 'destaques')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 21H3V3h18v18z"></path>
+            <path d="M3 9h18"></path>
+            <path d="M12 21v-6"></path>
+            <path d="M8 21v-4"></path>
+            <path d="M16 21v-4"></path>
+          </svg>
+          <span>Destaques</span>
+        </a>
+        <a href="#" class="admin-nav-link" data-section="padres" onclick="navigateSection(event, 'padres')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Padres</span>
+        </a>
+        <a href="../noticias.html" class="admin-nav-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Ver Site</span>
+        </a>
+      </nav>
+
+      <div class="admin-footer">
+        <p>Paróquia Sagrada Família<br/>Lucélia/SP</p>
+      </div>
+    </aside>
+
+    <!-- Overlay para mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header-top">
+        <div class="admin-header-content">
+          <h1 id="headerTitle">Gerenciamento de Avisos</h1>
+          <p class="admin-subtitle" id="headerSubtitle">Crie, edite e publique avisos para o seu site</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="btnNovoAviso" onclick="adminPanel.abrirModalNovoAviso()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Novo Aviso
+          </button>
+          <button class="btn btn-primary" id="btnNovoDestaque" onclick="destaquesPanel.abrirModalNovoDestaque()" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Novo Destaque
+          </button>
+          <button class="btn btn-primary" id="btnNovoPadre" onclick="padresPanel.abrirModalNovoPadre()" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Novo Padre
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="admin-content">
+        <!-- Stats -->
+        <div class="admin-stats">
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total de Avisos</span>
+              <span class="stat-value" id="statTotal">0</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: rgba(34, 197, 94, 0.1); color: #22c55e;">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Avisos Ativos</span>
+              <span class="stat-value" id="statAtivos">0</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: rgba(249, 115, 22, 0.1); color: #f97316;">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Avisos Inativos</span>
+              <span class="stat-value" id="statInativos">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avisos List -->
+        <div class="admin-section">
+          <div class="section-header">
+            <h2>Seus Avisos</h2>
+            <div class="section-controls">
+              <input type="text" id="searchInput" class="search-input" placeholder="Buscar avisos...">
+              <select id="categoryFilter" class="filter-select">
+                <option value="">Todas as categorias</option>
+                <option value="Geral">Geral</option>
+                <option value="Liturgia">Liturgia</option>
+                <option value="Formação">Formação</option>
+                <option value="Espiritualidade">Espiritualidade</option>
+                <option value="Comunidade">Comunidade</option>
+                <option value="Pastoral Social">Pastoral Social</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="avisos-grid" id="avisosList">
+            <!-- Preenchido por JavaScript -->
+          </div>
+        </div>
+
+        <!-- Seção de Destaques -->
+        <div class="admin-section" id="destaqueSection" style="display: none;">
+          <div class="section-header">
+            <h2>Seus Destaques</h2>
+            <div class="section-controls">
+              <input type="text" id="searchDestaques" class="search-input" placeholder="Buscar destaques...">
+              <select id="categoriaDestaques" class="filter-select">
+                <option value="">Todas as categorias</option>
+                <option value="Liturgia">Liturgia</option>
+                <option value="Formação">Formação</option>
+                <option value="Espiritualidade">Espiritualidade</option>
+                <option value="Comunidade">Comunidade</option>
+                <option value="Pastoral Social">Pastoral Social</option>
+                <option value="Avisos">Avisos</option>
+              </select>
+              <select id="filtroDestaques" class="filter-select">
+                <option value="">Todos os destaques</option>
+                <option value="home">Apenas da Home</option>
+                <option value="outro">Outros destaques</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="destaques-grid" id="destaquesList">
+            <!-- Preenchido por JavaScript -->
+          </div>
+        </div>
+
+        <!-- Seção de Padres -->
+        <div class="admin-section" id="padresSection" style="display: none;">
+          <div class="section-header">
+            <h2>Gerenciar Padres</h2>
+            <div class="section-controls">
+              <input type="text" id="searchPadres" class="search-input" placeholder="Buscar padres...">
+            </div>
+          </div>
+
+          <div class="padres-grid" id="padresList">
+            <!-- Preenchido por JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Novo/Edição de Aviso -->
+  <div class="modal" id="modalAviso">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Novo Aviso</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+
+      <form id="formAviso" class="modal-body">
+        <div class="form-group">
+          <label for="avisoTitulo">Título</label>
+          <input type="text" id="avisoTitulo" required maxlength="100" placeholder="Ex: Alteração nos horários de missa">
+          <small>Máximo 100 caracteres</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="avisoCategoria">Categoria</label>
+            <select id="avisoCategoria" required>
+              <option value="Geral">Geral</option>
+              <option value="Liturgia">Liturgia</option>
+              <option value="Formação">Formação</option>
+              <option value="Espiritualidade">Espiritualidade</option>
+              <option value="Comunidade">Comunidade</option>
+              <option value="Pastoral Social">Pastoral Social</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex: 1;">
+            <label for="avisoAtivo">Status</label>
+            <select id="avisoAtivo" required>
+              <option value="true">Ativo</option>
+              <option value="false">Inativo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="avisoImagem">Foto (URL ou Upload)</label>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <input type="text" id="avisoImagem" placeholder="Ex: assets/foto.jpg ou https://exemplo.com/foto.jpg" style="flex: 1;">
+            <input type="file" id="fileInputAviso" accept="image/*" style="display: none;">
+            <button type="button" class="btn btn-secondary" onclick="adminPanel.abrirSeletorArquivoAviso()" style="white-space: nowrap;">📤 Upload</button>
+          </div>
+          <div id="previewAviso" style="width: 100%; height: 150px; background-color: #f0f0f0; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #999;">
+            <span>Prévia da imagem (opcional)</span>
+          </div>
+          <small>Cole o caminho da imagem ou URL completa, ou use o botão Upload</small>
+        </div>
+
+        <div class="form-group">
+          <label for="avisoDescricao">Descrição</label>
+          <textarea id="avisoDescricao" required maxlength="1000" rows="6" placeholder="Digite o conteúdo do aviso aqui..."></textarea>
+          <small><span id="charCount">0</span>/1000 caracteres</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Aviso</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação -->
+  <div class="modal" id="modalConfirm">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h2>Confirmar ação</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Tem certeza que deseja continuar?</p>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="btnConfirmCancel">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmOk">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Novo/Edição de Destaque -->
+  <div class="modal" id="modalDestaque">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalDestaqueTitle">Novo Destaque</h2>
+        <button class="modal-close" id="modalDestaqueClose">&times;</button>
+      </div>
+
+      <form id="formDestaque" class="modal-body">
+        <div class="form-group">
+          <label for="destaqueImagem">Foto (URL ou Upload)</label>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <input type="text" id="destaqueImagem" required placeholder="Ex: assets/foto.jpg ou https://exemplo.com/foto.jpg" style="flex: 1;">
+            <input type="file" id="fileInputDestaque" accept="image/*" style="display: none;">
+            <button type="button" class="btn btn-secondary" id="btnUploadImagem" onclick="destaquesPanel.abrirSeletorArquivo()" style="white-space: nowrap;">📤 Upload</button>
+          </div>
+          <div id="previewDestaque" style="width: 100%; height: 200px; background-color: #f0f0f0; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #999;">
+            <span>Prévia da imagem</span>
+          </div>
+          <small>Cole o caminho da imagem ou URL completa, ou use o botão Upload</small>
+        </div>
+
+        <div class="form-group">
+          <label for="destaqueTitulo">Título</label>
+          <input type="text" id="destaqueTitulo" required maxlength="100" placeholder="Ex: Celebrações da Semana Santa">
+          <small>Máximo 100 caracteres</small>
+        </div>
+
+        <div class="form-group">
+          <label for="destaqueDescricao">Descrição</label>
+          <textarea id="destaqueDescricao" required maxlength="500" rows="4" placeholder="Digite a descrição do destaque..."></textarea>
+          <small><span id="charCountDestaque">0</span>/500 caracteres</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="destaqueCat">Categoria</label>
+            <select id="destaqueCat" required>
+              <option value="Liturgia">Liturgia</option>
+              <option value="Formação">Formação</option>
+              <option value="Espiritualidade">Espiritualidade</option>
+              <option value="Comunidade">Comunidade</option>
+              <option value="Pastoral Social">Pastoral Social</option>
+              <option value="Avisos">Avisos</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex: 1;">
+            <label for="destaqueLink">Link Instagram</label>
+            <input type="url" id="destaqueLink" placeholder="https://instagram.com/paroquia">
+            <small>Link para redirecionar quando clicar</small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="destaqueAtivo">Status</label>
+            <select id="destaqueAtivo" required>
+              <option value="true">Ativo</option>
+              <option value="false">Inativo</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex: 1; display: flex; align-items: flex-end; gap: 8px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+              <input type="checkbox" id="destacacadoHome" style="width: 18px; height: 18px; cursor: pointer;">
+              <span>Destacar na Home</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btnCancelarDestaque">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Destaque</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Novo/Edição de Padre -->
+  <div class="modal" id="modalPadre">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalPadreTitle">Novo Padre</h2>
+        <button class="modal-close" id="modalPadreClose">&times;</button>
+      </div>
+
+      <form id="formPadre" class="modal-body">
+        <div class="form-group">
+          <label for="padreImagem">Foto</label>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <input type="text" id="padreImagem" required placeholder="Ex: assets/foto.jpg ou https://exemplo.com/foto.jpg" style="flex: 1;">
+            <input type="file" id="fileInputPadre" accept="image/*" style="display: none;">
+            <button type="button" class="btn btn-secondary" onclick="padresPanel.abrirSeletorArquivoPadre()" style="white-space: nowrap;">📤 Upload</button>
+          </div>
+          <div id="previewPadre" style="width: 100%; height: 200px; background-color: #f0f0f0; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #999;">
+            <span>Prévia da foto</span>
+          </div>
+          <small>Cole o caminho da imagem ou URL completa, ou use o botão Upload</small>
+        </div>
+
+        <div class="form-group">
+          <label for="padreNome">Nome do Padre *</label>
+          <input type="text" id="padreNome" required maxlength="100" placeholder="Ex: Padre João Silva">
+          <small>Máximo 100 caracteres</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="padreCargo">Cargo *</label>
+            <select id="padreCargo" required>
+              <option value="PÁROCO">Pároco</option>
+              <option value="VIGÁRIO">Vigário</option>
+              <option value="CAPELÃO">Capelão</option>
+              <option value="SACERDOTE">Sacerdote</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex: 1;">
+            <label for="padreEParoco">Status</label>
+            <select id="padreEParoco">
+              <option value="true">É Pároco</option>
+              <option value="false">Não é Pároco</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="padreNaturalidade">Naturalidade/Origem *</label>
+          <input type="text" id="padreNaturalidade" required maxlength="100" placeholder="Ex: Natural de São Paulo/SP">
+          <small>Máximo 100 caracteres</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btnCancelarPadre">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Padre</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/avisos-manager.js"></script>
+  <script src="../js/destaques-manager.js"></script>
+  <script src="../js/padres-manager.js"></script>
+  <script src="admin-helpers.js"></script>
+  <script src="admin.js"></script>
+  <script src="admin-destaques.js"></script>
+  <script src="admin-padres.js"></script>
+  <script>
+    let adminPanel;
+    let destaquesPanel;
+    let padresPanel;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      adminPanel = new AdminPanel();
+      destaquesPanel = new DestaquesAdminPanel();
+      padresPanel = new PadresAdminPanel();
+      initializeMobileMenu();
+    });
+
+    function navigateSection(e, section) {
+      e.preventDefault();
+      
+      // Atualizar navegação
+      document.querySelectorAll('.admin-nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      e.target.closest('.admin-nav-link').classList.add('active');
+
+      // Atualizar header
+      if (section === 'avisos') {
+        document.getElementById('headerTitle').textContent = 'Gerenciamento de Avisos';
+        document.getElementById('headerSubtitle').textContent = 'Crie, edite e publique avisos para o seu site';
+        document.getElementById('btnNovoAviso').style.display = 'block';
+        document.getElementById('btnNovoDestaque').style.display = 'none';
+        document.getElementById('btnNovoPadre').style.display = 'none';
+        document.querySelector('.admin-section').style.display = 'block';
+        document.getElementById('destaqueSection').style.display = 'none';
+        document.getElementById('padresSection').style.display = 'none';
+      } else if (section === 'destaques') {
+        document.getElementById('headerTitle').textContent = 'Gerenciamento de Destaques';
+        document.getElementById('headerSubtitle').textContent = 'Crie, edite e publique destaques para o seu site';
+        document.getElementById('btnNovoAviso').style.display = 'none';
+        document.getElementById('btnNovoDestaque').style.display = 'block';
+        document.getElementById('btnNovoPadre').style.display = 'none';
+        document.querySelector('.admin-section').style.display = 'none';
+        document.getElementById('destaqueSection').style.display = 'block';
+        document.getElementById('padresSection').style.display = 'none';
+        // Reinicializar filtros e listeners
+        setTimeout(() => {
+          if (destaquesPanel) {
+            destaquesPanel.reinitializeSearch();
+          }
+        }, 100);
+      } else if (section === 'padres') {
+        document.getElementById('headerTitle').textContent = 'Gerenciar Padres';
+        document.getElementById('headerSubtitle').textContent = 'Edite informações dos padres da paróquia';
+        document.getElementById('btnNovoAviso').style.display = 'none';
+        document.getElementById('btnNovoDestaque').style.display = 'none';
+        document.getElementById('btnNovoPadre').style.display = 'block';
+        document.querySelector('.admin-section').style.display = 'none';
+        document.getElementById('destaqueSection').style.display = 'none';
+        document.getElementById('padresSection').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>

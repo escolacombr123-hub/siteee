@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Horários de Missa - Paróquia Sagrada Família
+  </title>
+<meta content="Confira os horários de missa nas capelas e matriz da Paróquia Sagrada Família de Lucélia/SP." name="description"/>
+<link href="assets/brasao.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="navbar.css" rel="stylesheet"/>
+<link href="tes.css" rel="stylesheet"/>
+<link href="css/scroll-effects.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- HEADER / NAV -->
+  <header class="sjt" id="sjt-header">
+    <!-- Topbar -->
+   
+
+    <!-- Main nav -->
+    <nav class="sjt-nav" aria-label="Navegação principal">
+      <div class="sjt-nav__inner">
+
+        <a href="index.html" class="sjt-logo" aria-label="Início">
+          <span class="sjt-logo__mark" aria-hidden="true">
+            <img src="assets/brasao.png" alt="Brasão" class="logo-img" />
+          </span>
+          <span class="sjt-logo__text">
+            <small>PARÓQUIA SAGRADA FAMÍLIA</small>
+            <strong>Lucélia/SP</strong>
+          </span>
+        </a>
+
+        <ul class="sjt-menu" role="menubar">
+          <li class="sjt-item is-active"><a href="index.html" class="sjt-link">Home</a></li>
+
+          <li class="sjt-item has-sub">
+            <a href="#" class="sjt-link" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-1">Paróquia
+              <svg class="sjt-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <div class="sjt-dropdown" id="dropdown-1" role="menu">
+              <a href="historia.html">História</a>
+              <a href="padres.html">Padres</a>
+              <a href="horarios.html">Horários de Missa</a>
+             
+            </div>
+          </li>
+
+          <li class="sjt-item has-sub">
+            <a href="#" class="sjt-link" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-2">Pastorais
+              <svg class="sjt-chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+            <div class="sjt-dropdown" id="dropdown-2" role="menu">
+              <a href="pastorais.html">Nossas Pastorais</a>
+              <a href="movimentos.html">Grupos e Movimentos</a>
+              
+              <a href="comunidades.html">Comunidades</a>
+            </div>
+          </li>
+          
+          <li class="sjt-item"><a href="noticias.html" class="sjt-link">Notícias</a></li>
+          
+          <li class="sjt-item"><a href="contato.html" class="sjt-link">Contato</a></li>
+          <li class="sjt-item"><a href="dizimo.html" class="sjt-link">Dízimo</a></li>
+          
+        </ul>
+
+        <button class="sjt-burger" id="sjt-burger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="sjt-overlay" id="sjt-overlay" aria-hidden="true"></div>
+  <aside class="sjt-drawer" id="sjt-drawer" aria-hidden="true">
+    <div class="sjt-drawer__head">
+      <strong>Menu</strong>
+      <button class="sjt-drawer__close" id="sjt-close" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="sjt-drawer__nav" id="sjt-drawer-nav">
+      <!-- preenchido via JS para manter um único source-of-truth -->
+    </nav>
+  </aside>
+
+  
+<!-- PAGE HERO -->
+<section class="page-hero" style="background-image: url('assets/hero.jpg');">
+<div class="page-hero__overlay">
+</div>
+<div class="container">
+<div class="page-hero__content">
+<span class="eyebrow eyebrow-light">
+      Celebrações
+     </span>
+<h1>
+      Horários de Missa
+     </h1>
+<p>
+      Confira os horários das celebrações em cada uma de nossas capelas e na matriz
+     </p>
+</div>
+</div>
+</section>
+<!-- CAPELAS E HORÁRIOS -->
+<section class="section section-cream">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">
+      Santa Missa
+     </span>
+<h2>
+      Capelas e Matriz
+     </h2>
+</div>
+<div class="capelas-grid">
+<!-- Matriz Sagrada Fam?lia -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+    <h3>
+    <i class="fas fa-cross" style="margin-right: 8px;">
+    </i>
+            Matriz Sagrada Família
+          </h3>
+
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>Rua Manoel Lopes, 1585 </span>
+<a href="https://maps.app.goo.gl/GNQK9bXtTQcKFq3K8" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         Sábado
+        </span>
+<span class="time">
+         19h00
+        </span>
+</div>
+<div class="schedule-item">
+<span class="day">
+         Domingo
+        </span>
+<span class="time">
+         9h00, 19h00
+        </span>
+</div>
+</div>
+</div>
+<!-- Capela S?o Jos? -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+        Capela São José
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span> Rua Joaquim Cardoso Guimarães, 264</span>
+<a href="https://maps.app.goo.gl/HZyd8Ssv16Q9BkZq7" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         Domingo
+        </span>
+<span class="time">
+         7h30
+        </span>
+</div>
+</div>
+</div>
+<!-- Capela da Santa Casa -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+       Capela Santa Casa
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>Santa Casa de Misericórdia</span>
+<a href="https://maps.google.com/?q=Santa+Casa+Luceilia+SP" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         2ª  Quarta-feira
+        </span>
+<span class="time">
+         15h00
+        </span>
+</div>
+</div>
+</div>
+<!-- Lar S?o Vicente de Paulo -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+        Lar São Vicente de Paulo
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>Lar S?o Vicente de Paulo</span>
+<a href="https://maps.google.com/?q=Lar+Sao+Vicente+Paulo+Luceilia+SP" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         3ª Sexta-feira
+        </span>
+<span class="time">
+         9h30
+        </span>
+</div>
+</div>
+</div>
+<!-- Capela N. Sra. Aparecida -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+        Capela N. Sra. Aparecida
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>R. Senador Queiroz Filho, 173</span>
+<a href="https://maps.app.goo.gl/iivCZdrFk6Sef5648" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         Terça-feira
+        </span>
+<span class="time">
+         19h30
+        </span>
+</div>
+</div>
+</div>
+<!-- Capela Nossa Senhora Auxiliadora -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+        Capela N. Sra. Auxiliadora
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>Rua Dom Bosco</span>
+<a href="https://maps.app.goo.gl/1zby5HVUVtMMKm6h8" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         Quinta-feira
+        </span>
+<span class="time">
+         19h30
+        </span>
+</div>
+</div>
+</div>
+<!-- Capela Nossa Senhora de Guadalupe -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+        Capela N. Sra. de Guadalupe
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>Av. Ver. Jorge Mansur Filho</span>
+<a href="https://maps.app.goo.gl/htBpfMRPiszcZVeS7" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         Sexta-feira
+        </span>
+<span class="time">
+         19h30
+        </span>
+</div>
+</div>
+</div>
+<!-- Missas Rurais - Bairro Uni?o -->
+<div class="capelas-card">
+<div class="capelas-card__header">
+<h3>
+<i class="fas fa-cross" style="margin-right: 8px;">
+</i>
+        Missas Rurais
+       </h3>
+</div>
+<div class="capelas-card__location">
+<i class="fas fa-map-marker-alt">
+</i>
+<span>Bairro União</span>
+<a href="https://maps.google.com/?q=Bairro+Uniao+Luceilia+SP" target="_blank" style="color: var(--gold); font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto;">Localização</a>
+</div>
+<div class="capelas-card__schedule">
+<div class="schedule-item">
+<span class="day">
+         4ª Quarta-feira
+        </span>
+<span class="time">
+         19h30
+        </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- OBSERVA??ES -->
+<section class="section section-light">
+<div class="container">
+<div class="callout">
+<h3>
+<i class="fas fa-info-circle" style="margin-right: 8px;">
+</i>
+      Informações Importantes
+     </h3>
+<ul style="margin-top: 12px; margin-left: 20px;">
+<li>
+       Em datas especiais (festas, novenas e Semana Santa) os horários podem sofrer alterações
+      </li>
+<li>
+       Consulte o nosso instagram para confirmação de horários especiais
+      </li>
+<li>
+       Para informações sobre batizados, casamentos e outras celebrações, ligue para a secretaria
+      </li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<!-- Brand Column -->
+<div class="footer-col footer-col--brand">
+<div class="footer-brand">
+<div class="footer-brand__mark">
+<img alt="Bras?o" src="assets/brasao.png"/>
+</div>
+<div class="footer-brand__text">
+<strong>
+         Paróquia Sagrada Fam?lia
+        </strong>
+<span>
+         Lucélia/SP
+        </span>
+<span class="footer-brand__sub">
+         Diocese de Marília
+        </span>
+</div>
+</div>
+<p class="footer-brand__desc">
+       Uma comunidade de fé comprometida com o Evangelho, celebrando juntos h? mais de 80 anos.
+      </p>
+</div>
+<!-- Links Column 1 -->
+<div class="footer-col">
+<h4 class="footer-col__title">
+       Par?quia
+      </h4>
+<ul class="footer-menu">
+<li>
+<a href="historia.html">
+         História
+        </a>
+</li>
+<li>
+<a href="padres.html">
+         Padres
+        </a>
+</li>
+<li>
+<a href="horarios.html">
+         Horários de Missa
+        </a>
+</li>
+<li>
+<a href="#padroeiro">
+         Nosso Padroeiro
+        </a>
+</li>
+</ul>
+</div>
+<!-- Links Column 2 -->
+<div class="footer-col">
+<h4 class="footer-col__title">
+       Comunidade
+      </h4>
+<ul class="footer-menu">
+<li>
+<a href="pastorais.html">
+         Nossas Pastorais
+        </a>
+</li>
+<li>
+<a href="movimentos.html">
+         Grupos e Movimentos
+        </a>
+</li>
+<li>
+<a href="comunidades.html">
+         Comunidades
+        </a>
+</li>
+<li>
+<a href="noticias.html">
+         Not?cias
+        </a>
+</li>
+</ul>
+</div>
+<!-- Contact Column -->
+<div class="footer-col">
+<h4 class="footer-col__title">
+       Contato
+      </h4>
+<div class="footer-contact">
+<div class="footer-contact__item">
+<svg class="footer-contact__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+</path>
+</svg>
+<a href="tel:+551835511635">
+         (18) 3551-1635
+        </a>
+</div>
+<div class="footer-contact__item">
+<svg class="footer-contact__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z">
+</path>
+<circle cx="12" cy="10" r="3">
+</circle>
+</svg>
+<span>
+         Pra?a Pe. Francisco Mahr, 457
+         <br/>
+         Luc?lia/SP ? 17780-000
+        </span>
+</div>
+<div class="footer-contact__item">
+<svg class="footer-contact__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<rect height="16" rx="2" ry="2" width="18" x="3" y="4">
+</rect>
+<path d="m3 6 9 6 9-6">
+</path>
+</svg>
+<a href="mailto:sagradafamilialucelia@outlook.com">
+         sagradafamilialucelia@outlook.com
+        </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Social & Bottom -->
+<div class="footer-bottom">
+<div class="footer-social">
+<a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social__link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+<a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social__link">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5h1.7V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4v2H8v3h2.4v7h3.1z"/></svg>
+</a>
+<a href="https://wa.me/5518997997242" target="_blank" rel="noopener" aria-label="WhatsApp" class="footer-social__link">
+<svg xmlns="http://www.w3.org/2000/svg" 
+       viewBox="0 0 32 32" 
+       fill="currentColor">
+<path d="M16.01 3C8.83 3 3 8.74 3 15.82c0 2.5.73 4.84 1.98 6.82L3 29l6.58-1.92a13.1 13.1 0 0 0 6.43 1.67C23.2 28.75 29 23 29 15.92 29 8.74 23.2 3 16.01 3zm0 23.5c-2 0-3.94-.54-5.62-1.56l-.4-.24-3.9 1.14 1.17-3.78-.26-.39a10.4 10.4 0 0 1-1.6-5.55c0-5.83 4.8-10.58 10.7-10.58 2.86 0 5.54 1.1 7.56 3.1a10.45 10.45 0 0 1 3.14 7.48c0 5.84-4.8 10.58-10.79 10.58zm5.87-7.9c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.52-.16-.74.16-.22.31-.85 1.02-1.05 1.22-.19.21-.38.23-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.84-1.6-1.88-1.79-2.2-.19-.31-.02-.48.14-.63.15-.15.32-.39.48-.58.16-.18.22-.31.33-.52.11-.2.05-.39-.03-.55-.08-.15-.74-1.77-1.01-2.43-.27-.64-.54-.55-.74-.56h-.63c-.2 0-.52.08-.8.39-.27.31-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.16.2 2.13 3.3 5.26 4.5.74.3 1.32.47 1.77.6.74.23 1.42.2 1.95.12.6-.09 1.9-.78 2.17-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.63-.38z"/>
+</svg>
+</a>
+</div>
+<div class="footer-copyright">
+<p>? <span id="year"></span> Par?quia Sagrada Fam?lia de Luc?lia. Todos os direitos reservados.</p>
+</div>
+</div>
+</div>
+</footer>
+<script src="js/scroll-effects.js">
+</script>
+<script src="js/scroll-effects.js"></script>
+<script src="script.js">
+</script>
+</body>
+</html>
